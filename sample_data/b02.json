@@ -1,0 +1,20 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature", "id": "us6000m0xj",
+      "properties": {"time": 1704092765477, "updated": 1710028800000, "mag": 5.9, "place": "42 km NE of Anamizu, Japan"},
+      "geometry": {"type": "Point", "coordinates": [137.2491, 37.4933, 10]}
+    },
+    {
+      "type": "Feature", "id": "us6000m0xm",
+      "properties": {"time": 1704093521584, "updated": 1733011200000, "mag": 6.1, "place": "8 km SW of Anamizu, Japan"},
+      "geometry": {"type": "Point", "coordinates": [136.8272, 37.1895, 10]}
+    },
+    {
+      "type": "Feature", "id": "us6000m0xq",
+      "properties": {"time": 1704095563251, "updated": 1710020298040, "mag": 5.3, "place": "94 km SE of Gorontalo, Indonesia"},
+      "geometry": {"type": "Point", "coordinates": [123.6177, -0.1092, 81.212]}
+    }
+  ]
+}

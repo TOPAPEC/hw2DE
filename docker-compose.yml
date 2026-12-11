@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16.11
+    environment:
+      POSTGRES_DB: ${PGDATABASE:?copy .env.example to .env}
+      POSTGRES_USER: ${PGUSER:?copy .env.example to .env}
+      POSTGRES_PASSWORD: ${PGPASSWORD:?copy .env.example to .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  airflow:
+    build: .
+    command: standalone
+    environment:
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/hw_2/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+      AIRFLOW__LOGGING__COLORED_CONSOLE_LOG: 'false'
+      PYTHONPATH: /opt/airflow/hw_2
+      PGHOST: postgres
+      PGPORT: '5432'
+      PGDATABASE: ${PGDATABASE}
+      PGUSER: ${PGUSER}
+      PGPASSWORD: ${PGPASSWORD}
+    volumes:
+      - .:/opt/airflow/hw_2:ro
+      - airflowdata:/opt/airflow
+    ports:
+      - '127.0.0.1:${AIRFLOW_PORT:-8080}:8080'
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  airflowdata:

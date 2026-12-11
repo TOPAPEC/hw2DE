@@ -1,0 +1,78 @@
+started_utc=2026-12-11T22:02:29Z dag_id=usgs_pipeline logical_date=2026-12-02T00:00:00+00:00 conf={"batch_id":"b02"}
+/home/airflow/.local/lib/python3.11/site-packages/airflow/metrics/base_stats_logger.py:22 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+/home/airflow/.local/lib/python3.11/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+[2026-12-11T22:02:31.915+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/hw_2/dags
+[2026-12-11T22:02:31.960+0000] {dag.py:4435} INFO - dagrun id: usgs_pipeline
+[2026-12-11T22:02:31.970+0000] {dag.py:4451} INFO - created dagrun <DagRun usgs_pipeline @ 2026-12-02 00:00:00+00:00: manual__2026-12-02T00:00:00+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-12-11T22:02:31.992+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=extract map_index=-1
+[2026-12-11T22:02:31.992+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: usgs_pipeline.extract manual__2026-12-02T00:00:00+00:00 [scheduled]>
+[2026-12-11 22:02:32,309] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='usgs_pipeline' AIRFLOW_CTX_TASK_ID='extract' AIRFLOW_CTX_EXECUTION_DATE='2026-12-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-02T00:00:00+00:00'
+[2026-12-11T22:02:32.309+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='usgs_pipeline' AIRFLOW_CTX_TASK_ID='extract' AIRFLOW_CTX_EXECUTION_DATE='2026-12-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-02T00:00:00+00:00'
+[2026-12-11T22:02:32.311+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-11T22:02:32.323+0000] {pipeline.py:42} INFO - batch=b02 raw_rows=3 sha256=367423fabb0fb8e8935e0d8fafd645cc2cce067834940b1552422fe49e2a6c99 new=True
+[2026-12-11 22:02:32,324] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-11T22:02:32.324+0000] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-11T22:02:32.330+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-11T22:02:32.330+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=usgs_pipeline, task_id=extract, run_id=manual__2026-12-02T00:00:00+00:00, execution_date=20261202T000000, start_date=, end_date=20261211T220232
+[2026-12-11T22:02:32.346+0000] {dag.py:4410} INFO - [DAG TEST] end task task_id=extract map_index=-1
+[2026-12-11T22:02:32.362+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=dbt_models map_index=-1
+[2026-12-11T22:02:32.362+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: usgs_pipeline.dbt_models manual__2026-12-02T00:00:00+00:00 [scheduled]>
+[2026-12-11 22:02:32,386] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='usgs_pipeline' AIRFLOW_CTX_TASK_ID='dbt_models' AIRFLOW_CTX_EXECUTION_DATE='2026-12-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-02T00:00:00+00:00'
+[2026-12-11T22:02:32.386+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='usgs_pipeline' AIRFLOW_CTX_TASK_ID='dbt_models' AIRFLOW_CTX_EXECUTION_DATE='2026-12-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-02T00:00:00+00:00'
+[2026-12-11T22:02:32.386+0000] {taskinstance.py:740} INFO - ::endgroup::
+22:02:34  Running with dbt=1.9.8
+22:02:34  Registered adapter: postgres=1.9.0
+22:02:34  Unable to do partial parsing because saved manifest not found. Starting full parse.
+22:02:35  Found 2 models, 1 source, 434 macros
+22:02:35  
+22:02:35  Concurrency: 2 threads (target='dev')
+22:02:35  
+22:02:36  1 of 1 START sql view model prep.events_typed .................................. [RUN]
+22:02:36  1 of 1 OK created sql view model prep.events_typed ............................. [CREATE VIEW in 0.11s]
+22:02:36  
+22:02:36  Finished running 1 view model in 0 hours 0 minutes and 0.34 seconds (0.34s).
+22:02:36  
+22:02:36  Completed successfully
+22:02:36  
+22:02:36  Done. PASS=1 WARN=0 ERROR=0 SKIP=0 TOTAL=1
+[2026-12-11 22:02:36,582] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-11T22:02:36.582+0000] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-11T22:02:36.589+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-11T22:02:36.589+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=usgs_pipeline, task_id=dbt_models, run_id=manual__2026-12-02T00:00:00+00:00, execution_date=20261202T000000, start_date=, end_date=20261211T220236
+[2026-12-11T22:02:36.614+0000] {dag.py:4410} INFO - [DAG TEST] end task task_id=dbt_models map_index=-1
+[2026-12-11T22:02:36.637+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=check_quality map_index=-1
+[2026-12-11T22:02:36.638+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: usgs_pipeline.check_quality manual__2026-12-02T00:00:00+00:00 [scheduled]>
+[2026-12-11 22:02:36,675] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='usgs_pipeline' AIRFLOW_CTX_TASK_ID='check_quality' AIRFLOW_CTX_EXECUTION_DATE='2026-12-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-02T00:00:00+00:00'
+[2026-12-11T22:02:36.675+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='usgs_pipeline' AIRFLOW_CTX_TASK_ID='check_quality' AIRFLOW_CTX_EXECUTION_DATE='2026-12-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-02T00:00:00+00:00'
+[2026-12-11T22:02:36.676+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-11T22:02:36.688+0000] {pipeline.py:59} INFO - batch=b02 rows=3 duplicate_keys=0 missing_fields=0 invalid_values=0
+[2026-12-11 22:02:36,689] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-11T22:02:36.689+0000] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-11T22:02:36.695+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-11T22:02:36.695+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=usgs_pipeline, task_id=check_quality, run_id=manual__2026-12-02T00:00:00+00:00, execution_date=20261202T000000, start_date=, end_date=20261211T220236
+[2026-12-11T22:02:36.716+0000] {dag.py:4410} INFO - [DAG TEST] end task task_id=check_quality map_index=-1
+[2026-12-11T22:02:36.736+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=load_ods map_index=-1
+[2026-12-11T22:02:36.737+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: usgs_pipeline.load_ods manual__2026-12-02T00:00:00+00:00 [scheduled]>
+[2026-12-11 22:02:36,770] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='usgs_pipeline' AIRFLOW_CTX_TASK_ID='load_ods' AIRFLOW_CTX_EXECUTION_DATE='2026-12-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-02T00:00:00+00:00'
+[2026-12-11T22:02:36.770+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='usgs_pipeline' AIRFLOW_CTX_TASK_ID='load_ods' AIRFLOW_CTX_EXECUTION_DATE='2026-12-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-02T00:00:00+00:00'
+[2026-12-11T22:02:36.771+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-11T22:02:36.788+0000] {pipeline.py:79} INFO - batch=b02 added_versions=3
+[2026-12-11 22:02:36,788] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-11T22:02:36.788+0000] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-11T22:02:36.794+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-11T22:02:36.795+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=usgs_pipeline, task_id=load_ods, run_id=manual__2026-12-02T00:00:00+00:00, execution_date=20261202T000000, start_date=, end_date=20261211T220236
+[2026-12-11T22:02:36.815+0000] {dag.py:4410} INFO - [DAG TEST] end task task_id=load_ods map_index=-1
+[2026-12-11T22:02:36.820+0000] {dagrun.py:854} INFO - Marking run <DagRun usgs_pipeline @ 2026-12-02 00:00:00+00:00: manual__2026-12-02T00:00:00+00:00, state:running, queued_at: None. externally triggered: False> successful
+[2026-12-11T22:02:36.821+0000] {dagrun.py:905} INFO - DagRun Finished: dag_id=usgs_pipeline, execution_date=2026-12-02 00:00:00+00:00, run_id=manual__2026-12-02T00:00:00+00:00, run_start_date=2026-12-02 00:00:00+00:00, run_end_date=2026-12-11 22:02:36.821358+00:00, run_duration=856956.821358, state=success, external_trigger=False, run_type=manual, data_interval_start=2026-12-02 00:00:00+00:00, data_interval_end=2026-12-02 00:00:00+00:00, dag_hash=None
+
+finished_utc=2026-12-11T22:02:37Z exit_status=0
+
+/home/airflow/.local/lib/python3.11/site-packages/airflow/metrics/base_stats_logger.py:22 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+/home/airflow/.local/lib/python3.11/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+dag_id        | execution_date            | task_id       | state   | start_date | end_date                        
+==============+===========================+===============+=========+============+=================================
+usgs_pipeline | 2026-12-02T00:00:00+00:00 | extract       | success |            | 2026-12-11T22:02:32.330522+00:00
+usgs_pipeline | 2026-12-02T00:00:00+00:00 | dbt_models    | success |            | 2026-12-11T22:02:36.589416+00:00
+usgs_pipeline | 2026-12-02T00:00:00+00:00 | check_quality | success |            | 2026-12-11T22:02:36.695602+00:00
+usgs_pipeline | 2026-12-02T00:00:00+00:00 | load_ods      | success |            | 2026-12-11T22:02:36.795242+00:00
+                                                                                                                   

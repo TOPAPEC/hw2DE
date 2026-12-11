@@ -1,0 +1,10 @@
+digraph usgs_pipeline {
+	graph [label=usgs_pipeline labelloc=t rankdir=LR]
+	check_quality [color="#000000" fillcolor="#ffefeb" label=check_quality shape=rectangle style="filled,rounded"]
+	dbt_models [color="#000000" fillcolor="#ffefeb" label=dbt_models shape=rectangle style="filled,rounded"]
+	extract [color="#000000" fillcolor="#ffefeb" label=extract shape=rectangle style="filled,rounded"]
+	load_ods [color="#000000" fillcolor="#ffefeb" label=load_ods shape=rectangle style="filled,rounded"]
+	check_quality -> load_ods
+	dbt_models -> check_quality
+	extract -> dbt_models
+}

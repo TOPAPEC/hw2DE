@@ -1,0 +1,11 @@
+name: usgs
+version: '1.0.0'
+config-version: 2
+profile: usgs
+model-paths: [models]
+models:
+  usgs:
+    event_fields:
+      +materialized: ephemeral
+    events_typed:
+      +materialized: view
